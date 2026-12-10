@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $s\\ge 2$ and $r\\ge 1$, set $d=2r$ and define the alternating adjacent-sum polytope\n$$\n\\mathcal P_d^{(s)}=\\{x\\in\\mathbb R_{\\ge 0}^d \\mid x_i+x_{i+1}\\le s+\\delta_i\\text{ for every }1\\le i<d\\},\n$$",
+      "id": "open-path-polytope",
+      "lean_fragment": "def alternatingAdjacentSumPolytope (s d : ℕ) : Set (Fin d → ℝ) :=\n  {x | (∀ i, 0 ≤ x i) ∧ ∀ i j : Fin d, j.val = i.val + 1 → x i + x j ≤\n    (s : ℝ) + (if (i.val + 1) % 2 = 0 then 1 else 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$.",
+      "id": "odd-even-capacities",
+      "lean_fragment": "(if (i.val + 1) % 2 = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the interior lattice-point characterization of the Gorenstein property. The polytope $P=\\mathcal P_d^{(s)}$ is Gorenstein if and only if there are an integer $q\\ge 1$ and a vector $c\\in\\mathbb Z^d$ such that for every integer $n\\ge 0$,\n$$\n\\operatorname{int}((n+q)P)\\cap\\mathbb Z^d=c+(nP\\cap\\mathbb Z^d).\n$$",
+      "id": "interior-lattice-translation",
+      "lean_fragment": "def alternatingAdjacentSumIsGorenstein (s d : ℕ) : Prop :=\n  ∃ q : ℕ, 1 ≤ q ∧ ∃ c : Fin d → ℤ, ∀ n : ℕ, ∀ x : Fin d → ℤ,\n    ((fun i => (x i : ℝ)) ∈ interior (((n + q : ℕ) : ℝ) • alternatingAdjacentSumPolytope s d) ↔\n      (fun i => ((x - c) i : ℝ)) ∈ ((n : ℝ) • alternatingAdjacentSumPolytope s d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interior is taken in $\\mathbb R^d$. Dilations are about the origin, so $0P=\\{0\\}$.",
+      "id": "ambient-and-zero-dilation",
+      "lean_fragment": "interior (((n + q : ℕ) : ℝ) • alternatingAdjacentSumPolytope s d) ↔\n      (fun i => ((x - c) i : ℝ)) ∈ ((n : ℝ) • alternatingAdjacentSumPolytope s d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\mathcal P_{2r}^{(s)}$ is Gorenstein if and only if $(s,r)=(3,1)$.",
+      "id": "unique-gorenstein-pair",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s r : ℕ, 2 ≤ s → 1 ≤ r →\n    (alternatingAdjacentSumIsGorenstein s (2 * r) ↔ s = 3 ∧ r = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a8570076d22a800c64dcce4e1c79fc3317d32e0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the full classification by an ambient interior lattice-point translation that includes the zero dilation. The pinned TrureTuring theorem supplies both directions for the unique pair (s,r) = (3,1).",
+      "credit": "Xinru Jiang, Suzhen Wen and Yueming Zhong pose Q1 in arXiv:2607.14887v1, p. 48, and establish the partial cases in Propositions 3.21–3.23 and Corollary 3.24. The complete Lean answer is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Q1 asks which even-dimensional alternating adjacent-sum polytopes stay Gorenstein when s is at least two. The paper exhibits a failing even dimension for every such s, leaving the complete list of successful pairs open in v1.",
+      "statement": "For integers $s\\ge 2$ and $r\\ge 1$, set $d=2r$ and define the alternating adjacent-sum polytope\n$$\n\\mathcal P_d^{(s)}=\\{x\\in\\mathbb R_{\\ge 0}^d \\mid x_i+x_{i+1}\\le s+\\delta_i\\text{ for every }1\\le i<d\\},\n$$\nwhere $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$.\n\nUse the interior lattice-point characterization of the Gorenstein property. The polytope $P=\\mathcal P_d^{(s)}$ is Gorenstein if and only if there are an integer $q\\ge 1$ and a vector $c\\in\\mathbb Z^d$ such that for every integer $n\\ge 0$,\n$$\n\\operatorname{int}((n+q)P)\\cap\\mathbb Z^d=c+(nP\\cap\\mathbb Z^d).\n$$\n\nProve that $\\mathcal P_{2r}^{(s)}$ is Gorenstein if and only if $(s,r)=(3,1)$.",
+      "title": "Gorenstein pairs for alternating adjacent-sum polytopes"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标用包含零倍伸缩的环境空间内部格点平移刻画完整分类。固定提交的 TrureTuring 定理给出了唯一参数对 (s,r) = (3,1) 的充要性。",
+      "credit": "Xinru Jiang、Suzhen Wen 和 Yueming Zhong 在 arXiv:2607.14887v1 第 48 页提出 Q1，并在命题 3.21–3.23 和推论 3.24 给出部分结果。完整 Lean 解答归于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring。",
+      "motivation": "论文 Q1 询问参数 s 至少为二时，哪些偶数维交替相邻和多面体具有 Gorenstein 性质。论文证明每个这样的 s 至少有一个偶数维反例，并把完整参数分类留作开放问题。",
+      "statement": "给定整数 $s\\ge 2$ 和 $r\\ge 1$，令 $d=2r$，定义交替相邻和多面体\n$$\n\\mathcal P_d^{(s)}=\\{x\\in\\mathbb R_{\\ge 0}^d \\mid x_i+x_{i+1}\\le s+\\delta_i,\\ 1\\le i<d\\},\n$$\n其中 $i$ 为奇数时 $\\delta_i=0$，$i$ 为偶数时 $\\delta_i=1$。\n\n采用 Gorenstein 性质的内部格点刻画。多面体 $P=\\mathcal P_d^{(s)}$ 是 Gorenstein 的，当且仅当存在整数 $q\\ge 1$ 和向量 $c\\in\\mathbb Z^d$，使得对每个整数 $n\\ge 0$ 都有\n$$\n\\operatorname{int}((n+q)P)\\cap\\mathbb Z^d=c+(nP\\cap\\mathbb Z^d).\n$$\n\n证明 $\\mathcal P_{2r}^{(s)}$ 是 Gorenstein 的，当且仅当 $(s,r)=(3,1)$。",
+      "title": "交替相邻和多面体的 Gorenstein 参数对"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071139-90E2-JiangWenZhongAlternatingPolytopeGorensteinPairs",
+  "review_scope": {
+    "boundary_cases": "The lower dimension d = 2 has just the first edge of capacity s. Higher even dimensions are all included. At n = 0, dilation gives the singleton zero vector and the translation identity gives the singleton center.",
+    "correspondence": {
+      "conclusion": "For all admissible pairs, the polytope is Gorenstein exactly when s = 3 and r = 1. Lean states both directions with ↔ and represents pair equality by the conjunction of equalities.",
+      "correspondence": "For each integer lattice vector x, the left-set membership is the interior condition on its real cast. Membership in the translated right set is membership of the real cast of x − c in nP. Thus pointwise ↔ represents equality of the two lattice sets.",
+      "definitions": "The target uses coordinatewise nonnegativity, one-based alternating capacities encoded using zero-based Fin values, and the same ambient interior lattice-point translation criterion as the manuscript.",
+      "hypotheses": "The integer requirements s ≥ 2 and r ≥ 1 become bounded natural quantifiers. The index q is positive, the dilation n is nonnegative, and the center and membership-test vectors are integral.",
+      "reviewer": "site-review-M3iCqriFOR5JNSekdPoNyVs35EXW1BKLVyyJeS6NvYI",
+      "scope": "The target covers the whole open-path even-dimensional Q1 range and its embedded s = 3 conjecture. The independently stated Ehrhart questions and the s = 1 theorem are separate source coordinates.",
+      "source_statement": "The frozen README states a concrete answer to §4 Q1, the classification of every pair (s,r) with s ≥ 2 in dimension 2r, using the source polytope of equation (1)."
+    },
+    "dependencies": "The frozen statement imports Mathlib only. The translation convention is grounded in the proof of Theorem 1.9, p. 44. Proof admission and the fixed TrureTuring reference are handled by the service and topic repository CI.",
+    "domains": "The real ambient space is Fin d → ℝ and the lattice is Fin d → ℤ. The Lean parameter types are ℕ with the README lower bounds for s, r and q, and a universal natural quantifier for n.",
+    "nonvacuity": "For each allowed s and d the origin belongs to P and the constant positive vector s/4 is interior. The domain includes the positive pair (3,1) and negative examples such as (2,1) from Proposition 3.21.",
+    "preparer": "site-publication-7a8570076d22a800c64dcce4e1c79fc3317d32e0",
+    "reviewer": "site-review-M3iCqriFOR5JNSekdPoNyVs35EXW1BKLVyyJeS6NvYI",
+    "source_sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43",
+    "target_digest": "eb9ce99596e0fe8f9556527cb38c030b4aab4937de6a2587746aaacbace3a09f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Suzhen Wen",
+      "Yueming Zhong"
+    ],
+    "locator": "§4, p. 48, Q1, “Characterization of Gorenstein pairs.”",
+    "path": "README.md",
+    "prior_credit": "Jiang, Wen, and Zhong establish the dimension-two classification in Proposition 3.21 and the failures at s = 3 in dimensions four and six in Propositions 3.22–3.23. Their Corollary 3.24 gives at least one failing even dimension for each s ≥ 2. The cited TrureTuring theorem gives the complete classification in Q1.",
+    "revision": "7a8570076d22a800c64dcce4e1c79fc3317d32e0",
+    "sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43"
+  },
+  "source_digest": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43",
+  "sources": {
+    "README.md": {
+      "sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped Pointwise\n\ndef alternatingAdjacentSumPolytope (s d : ℕ) : Set (Fin d → ℝ) :=\n  {x | (∀ i, 0 ≤ x i) ∧ ∀ i j : Fin d, j.val = i.val + 1 → x i + x j ≤\n    (s : ℝ) + (if (i.val + 1) % 2 = 0 then 1 else 0)}\n\ndef alternatingAdjacentSumIsGorenstein (s d : ℕ) : Prop :=\n  ∃ q : ℕ, 1 ≤ q ∧ ∃ c : Fin d → ℤ, ∀ n : ℕ, ∀ x : Fin d → ℤ,\n    ((fun i => (x i : ℝ)) ∈ interior (((n + q : ℕ) : ℝ) • alternatingAdjacentSumPolytope s d) ↔\n      (fun i => ((x - c) i : ℝ)) ∈ ((n : ℝ) • alternatingAdjacentSumPolytope s d))\n\ndef wishpool_target_prop : Prop :=\n  ∀ s r : ℕ, 2 ≤ s → 1 ≤ r →\n    (alternatingAdjacentSumIsGorenstein s (2 * r) ↔ s = 3 ∧ r = 1)\n",
+    "state": "preparing",
+    "target_digest": "eb9ce99596e0fe8f9556527cb38c030b4aab4937de6a2587746aaacbace3a09f"
+  },
+  "target_id": "proposition"
+}

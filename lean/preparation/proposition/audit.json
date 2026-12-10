@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For r = 1 there is the single edge from coordinate 1 to coordinate 2. At the other endpoint the successor condition in Fin d stops before any cyclic edge.",
+      "clause": "open-path-polytope",
+      "conclusion": "The Lean predicate specifies the same set as equation (1) with the adjacent inequality x i + x j ≤ s plus the prescribed offset.",
+      "definitions": "A vector in the nonnegative orthant is a real function on Fin d satisfying 0 ≤ x i at every coordinate. Successive indices are exactly those with j.val = i.val + 1.",
+      "dependencies": "The definition uses Mathlib Fin, reals, pointwise coordinate order expressed by inequalities, natural parity and Set. No TrureTuring import is needed to state it.",
+      "hypotheses": "The bounds s ≥ 2 and r ≥ 1 are the Q1 domain after setting d = 2r. The wider source definition on p. 2 starts at s ≥ 1 and d ≥ 2.",
+      "nonvacuity": "The zero vector satisfies all the weak constraints. The constant vector with entries s/4 satisfies them strictly and exhibits nonempty ambient interior.",
+      "quantifiers": "The outer target ranges over every natural s and r with 2 ≤ s and 1 ≤ r. In the set definition the coordinate and successive-pair conditions are universally quantified.",
+      "scope_and_credit": "Equation (1) on p. 2 belongs to Jiang, Wen and Zhong. The Q1 instance is their open-path family restricted to even dimension and s ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the only test uses i.val = 0, so the one-based index is odd and the unique capacity is s. At d = 4 the capacities are s, s + 1, s.",
+      "clause": "odd-even-capacities",
+      "conclusion": "The first bound is s, the second is s + 1 and the alternation continues on all edges. This agrees with both the odd and even branches in the manuscript.",
+      "definitions": "The Lean test is evenness of i.val + 1, the one-based paper index. Its true branch supplies offset one and its false branch supplies zero.",
+      "dependencies": "The encoding uses natural remainder modulo two and a real-valued conditional offset in the adjacent inequality.",
+      "hypotheses": "The range of adjacent indices is fixed by equation (1) and the finite successor test. There is no free phase parameter in either statement.",
+      "nonvacuity": "The odd branch is already present at d = 2. The even branch occurs at d = 4, both dimensions permitted by the outer quantifier.",
+      "quantifiers": "For each paper index from 1 through d − 1 there is exactly one Lean successor pair with left value i.val = i_paper − 1.",
+      "scope_and_credit": "The phase is the one defined just below equation (1) by Jiang, Wen and Zhong. It fixes the same open-path polytope in the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n = 0 the right hand side is the singleton containing c. This forces uniqueness of the interior lattice point at scale q whenever the criterion holds.",
+      "clause": "interior-lattice-translation",
+      "conclusion": "The set equality in the README is equivalent to the displayed Lean membership biconditional at every integral x. The left term takes the ambient interior before restricting to the lattice.",
+      "definitions": "Pointwise integer casts embed the lattice in the real coordinate space. For integer x and c, x is in c + (nP ∩ ℤᵈ) exactly when the real image of x − c is in nP.",
+      "dependencies": "Mathlib ambient interior, pointwise real set scalar multiplication and the coordinatewise integer-to-real embedding express the geometric operations in this definition.",
+      "hypotheses": "The scaling n + q is positive, n is allowed to be zero and c ranges over the full integral lattice. There is one common center for all dilations.",
+      "nonvacuity": "All n are included, and the left-hand lattice section is required to equal an actual translate. At the admitted pair the source dimension-two triangle is Gorenstein.",
+      "quantifiers": "Choose a natural q with 1 ≤ q and an integer vector c before quantifying over all natural n and all integer vectors x. The choices may depend on s and d.",
+      "scope_and_credit": "The proof of Theorem 1.9 on p. 44 invokes and illustrates the interior-lattice criterion. It supplies the convention for Q1, while its s = 1 result has its own domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dilation, the criterion uses interior only on the positive (0 + q) scale. On the other side it uses ordinary membership in 0P.",
+      "clause": "ambient-and-zero-dilation",
+      "conclusion": "The literal dilation 0 • P has exactly the zero vector, so the n = 0 instance compares the lattice interior of qP with the singleton center.",
+      "definitions": "Mathlib interior is taken on Fin d → ℝ with its product topology, and real pointwise set scalar multiplication dilates about the origin.",
+      "dependencies": "The interpretation uses the Mathlib topology on real functions and the image definition of pointwise smul of a set.",
+      "hypotheses": "The polytope is nonempty since the zero vector satisfies all weak inequalities. This suffices for the image under multiplication by zero to be a singleton.",
+      "nonvacuity": "The set contains the origin and has ambient interior as witnessed by the positive constant vector s/4 in the admitted range. Neither use of the ambient space is degenerate.",
+      "quantifiers": "The preceding quantifier over all natural n includes zero for each admissible polytope, and the ambient space uses the same d coordinates throughout.",
+      "scope_and_credit": "These conventions make explicit the real coordinate space of equation (1) and the n ≥ 0 dilation range used on p. 44 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target keeps d = 2 at r = 1 and all higher even dimensions at r ≥ 2. The excluded s = 1 family belongs to Theorem 1.9.",
+      "clause": "unique-gorenstein-pair",
+      "conclusion": "The forward direction excludes every other allowed pair and the reverse direction asserts Gorenstein at (3,1). Together they give the complete characterization requested in Q1.",
+      "definitions": "The candidate answer (s,r) = (3,1) is componentwise s = 3 ∧ r = 1. The predicate being classified is the defined interior-lattice translation property.",
+      "dependencies": "The frozen target uses the two local definitions and Mathlib. The full prior proof is the separately pinned TrureTuring result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "hypotheses": "The only outer restrictions are the parameter range s ≥ 2 and positive r. There is no finite cutoff or extra condition on allowed even dimensions.",
+      "nonvacuity": "The antecedent bounds hold at (3,1), the positive case of Proposition 3.21. They also hold at (2,1), a negative case of that proposition, so the range is substantive.",
+      "quantifiers": "The target asserts one biconditional for every s ≥ 2 and r ≥ 1. The implied dimension is exactly 2r and is determined before testing the Gorenstein predicate.",
+      "scope_and_credit": "Q1 and its s = 3 conjectural subcase come from Jiang, Wen and Zhong. Their propositions give partial cases. The full biconditional is the TrureTuring answer encoded in the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "160c8e1e90851f51e5f1dcfcba9238c237bfda7b20810441d31aa564ddb1f2ab",
+  "repository": "lean4human/L4H-20261210-071139-90E2-JiangWenZhongAlternatingPolytopeGorensteinPairs",
+  "reviewer_operation": "site-review-M3iCqriFOR5JNSekdPoNyVs35EXW1BKLVyyJeS6NvYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Comparison of equation (1) on p. 2, the translation convention in the proof of Theorem 1.9 on p. 44, Propositions 3.21–3.23 and Corollary 3.24 on pp. 45–47, and Q1 with Remark 3.25 accounts for the entire frozen statement. The five clauses cover the admissible dimensions, the open-path inequalities including their parity, the order and domains of the lattice quantifiers, ambient interior and zero dilation, and both directions of the classification. The restricted s = 3 conjecture is a consequence within the target. The authors' partial results and the pinned complete TrureTuring answer are credited separately.",
+  "source_digest": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43",
+  "target_id": "proposition"
+}
