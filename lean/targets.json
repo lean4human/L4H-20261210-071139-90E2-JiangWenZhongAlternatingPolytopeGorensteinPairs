@@ -24,6 +24,30 @@
           "value": "该分类确定了 $s\\ge 2$ 的偶数维情形中唯一具有 Gorenstein 性质的多面体。由第 3.6 节的判据，它也确定了这一范围内唯一回文的 Ehrhart 分子。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower dimension d = 2 has just the first edge of capacity s. Higher even dimensions are all included. At n = 0, dilation gives the singleton zero vector and the translation identity gives the singleton center.",
+        "correspondence": {
+          "conclusion": "For all admissible pairs, the polytope is Gorenstein exactly when s = 3 and r = 1. Lean states both directions with ↔ and represents pair equality by the conjunction of equalities.",
+          "correspondence": "For each integer lattice vector x, the left-set membership is the interior condition on its real cast. Membership in the translated right set is membership of the real cast of x − c in nP. Thus pointwise ↔ represents equality of the two lattice sets.",
+          "definitions": "The target uses coordinatewise nonnegativity, one-based alternating capacities encoded using zero-based Fin values, and the same ambient interior lattice-point translation criterion as the manuscript.",
+          "hypotheses": "The integer requirements s ≥ 2 and r ≥ 1 become bounded natural quantifiers. The index q is positive, the dilation n is nonnegative, and the center and membership-test vectors are integral.",
+          "reviewer": "site-review-M3iCqriFOR5JNSekdPoNyVs35EXW1BKLVyyJeS6NvYI",
+          "scope": "The target covers the whole open-path even-dimensional Q1 range and its embedded s = 3 conjecture. The independently stated Ehrhart questions and the s = 1 theorem are separate source coordinates.",
+          "source_statement": "The frozen README states a concrete answer to §4 Q1, the classification of every pair (s,r) with s ≥ 2 in dimension 2r, using the source polytope of equation (1)."
+        },
+        "dependencies": "The frozen statement imports Mathlib only. The translation convention is grounded in the proof of Theorem 1.9, p. 44. Proof admission and the fixed TrureTuring reference are handled by the service and topic repository CI.",
+        "domains": "The real ambient space is Fin d → ℝ and the lattice is Fin d → ℤ. The Lean parameter types are ℕ with the README lower bounds for s, r and q, and a universal natural quantifier for n.",
+        "evidence": {
+          "audit_sha256": "9d4f6df135cb897944da3938dc226132e31a7c73e33f26de70a3c7e883ae35f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "160c8e1e90851f51e5f1dcfcba9238c237bfda7b20810441d31aa564ddb1f2ab"
+        },
+        "nonvacuity": "For each allowed s and d the origin belongs to P and the constant positive vector s/4 is interior. The domain includes the positive pair (3,1) and negative examples such as (2,1) from Proposition 3.21.",
+        "preparer": "site-publication-7a8570076d22a800c64dcce4e1c79fc3317d32e0",
+        "reviewer": "site-review-M3iCqriFOR5JNSekdPoNyVs35EXW1BKLVyyJeS6NvYI",
+        "source_sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43",
+        "target_digest": "eb9ce99596e0fe8f9556527cb38c030b4aab4937de6a2587746aaacbace3a09f"
+      },
       "source": {
         "authors": [
           "Xinru Jiang",
@@ -36,7 +60,7 @@
         "revision": "7a8570076d22a800c64dcce4e1c79fc3317d32e0",
         "sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb9ce99596e0fe8f9556527cb38c030b4aab4937de6a2587746aaacbace3a09f"
     }
   }
