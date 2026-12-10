@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071139-90E2-JiangWenZhongAlternatingPolytopeGorensteinPairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $s\\ge 2$ and $r\\ge 1$, set $d=2r$ and define the alternating adjacent-sum polytope\n$$\n\\mathcal P_d^{(s)}=\\{x\\in\\mathbb R_{\\ge 0}^d \\mid x_i+x_{i+1}\\le s+\\delta_i\\text{ for every }1\\le i<d\\},\n$$\nwhere $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$.\n\nUse the interior lattice-point characterization of the Gorenstein property. The polytope $P=\\mathcal P_d^{(s)}$ is Gorenstein if and only if there are an integer $q\\ge 1$ and a vector $c\\in\\mathbb Z^d$ such that for every integer $n\\ge 0$,\n$$\n\\operatorname{int}((n+q)P)\\cap\\mathbb Z^d=c+(nP\\cap\\mathbb Z^d).\n$$\n\nProve that $\\mathcal P_{2r}^{(s)}$ is Gorenstein if and only if $(s,r)=(3,1)$.",
+          "title": "Gorenstein pairs for alternating adjacent-sum polytopes",
+          "value": "The classification singles out the only Gorenstein polytope among the even-dimensional cases with $s\\ge 2$. By the criterion in §3.6, it also identifies the unique palindromic Ehrhart numerator in that range."
+        },
+        "zh": {
+          "statement": "给定整数 $s\\ge 2$ 和 $r\\ge 1$，令 $d=2r$，定义交替相邻和多面体\n$$\n\\mathcal P_d^{(s)}=\\{x\\in\\mathbb R_{\\ge 0}^d \\mid x_i+x_{i+1}\\le s+\\delta_i,\\ 1\\le i<d\\},\n$$\n其中 $i$ 为奇数时 $\\delta_i=0$，$i$ 为偶数时 $\\delta_i=1$。\n\n采用 Gorenstein 性质的内部格点刻画。多面体 $P=\\mathcal P_d^{(s)}$ 是 Gorenstein 的，当且仅当存在整数 $q\\ge 1$ 和向量 $c\\in\\mathbb Z^d$，使得对每个整数 $n\\ge 0$ 都有\n$$\n\\operatorname{int}((n+q)P)\\cap\\mathbb Z^d=c+(nP\\cap\\mathbb Z^d).\n$$\n\n证明 $\\mathcal P_{2r}^{(s)}$ 是 Gorenstein 的，当且仅当 $(s,r)=(3,1)$。",
+          "title": "交替相邻和多面体的 Gorenstein 参数对",
+          "value": "该分类确定了 $s\\ge 2$ 的偶数维情形中唯一具有 Gorenstein 性质的多面体。由第 3.6 节的判据，它也确定了这一范围内唯一回文的 Ehrhart 分子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Suzhen Wen",
+          "Yueming Zhong"
+        ],
+        "locator": "§4, p. 48, Q1, “Characterization of Gorenstein pairs.”",
+        "path": "README.md",
+        "prior_credit": "Jiang, Wen, and Zhong establish the dimension-two classification in Proposition 3.21 and the failures at s = 3 in dimensions four and six in Propositions 3.22–3.23. Their Corollary 3.24 gives at least one failing even dimension for each s ≥ 2. The cited TrureTuring theorem gives the complete classification in Q1.",
+        "revision": "7a8570076d22a800c64dcce4e1c79fc3317d32e0",
+        "sha256": "4ee0ccb738e103e47623cc48a5445547155d95c36e665fb2c48b8b1af52f4f43"
+      },
+      "state": "preparing",
+      "target_digest": "eb9ce99596e0fe8f9556527cb38c030b4aab4937de6a2587746aaacbace3a09f"
+    }
+  }
 }
